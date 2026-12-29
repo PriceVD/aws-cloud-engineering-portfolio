@@ -4,6 +4,21 @@ A practical portfolio focused on AWS cloud engineering, infrastructure operation
 
 This repository is a curated, public-facing companion to a more detailed private engineering lab. It focuses on technical approach, documented design decisions, validation, security considerations and lessons learned without publishing account-specific or environment-sensitive information.
 
+## Automated validation
+
+The following project-specific GitHub Actions workflows check Terraform formatting, initialize providers, validate configuration and generate an offline plan. They do not authenticate to a live AWS account, deploy resources or test runtime service behavior.
+
+[![AWS Config validation](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-aws-config-validation.yml/badge.svg?branch=security%2Faws-config-compliance-monitoring)](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-aws-config-validation.yml)
+[![CloudTrail validation](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-cloudtrail-validation.yml/badge.svg?branch=security%2Fcloudtrail-security-monitoring)](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-cloudtrail-validation.yml)
+[![GuardDuty validation](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-guardduty-validation.yml/badge.svg?branch=security%2Fguardduty-eventbridge-alerting)](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-guardduty-validation.yml)
+[![Incident response validation](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-incident-response-validation.yml/badge.svg?branch=security%2Fincident-response-event-routing)](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-incident-response-validation.yml)
+[![KMS validation](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-kms-encryption-validation.yml/badge.svg?branch=security%2Fkms-encryption-key-management)](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-kms-encryption-validation.yml)
+[![Secrets Manager validation](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-secrets-manager-validation.yml/badge.svg?branch=security%2Fsecrets-manager-credentials)](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-secrets-manager-validation.yml)
+[![Security Hub validation](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-security-hub-validation.yml/badge.svg?branch=security%2Fsecurity-hub-posture-management)](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-security-hub-validation.yml)
+[![VPC Flow Logs validation](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-vpc-flow-logs-validation.yml/badge.svg?branch=security%2Fvpc-flow-logs-monitoring)](https://github.com/PriceVD/aws-cloud-engineering-portfolio/actions/workflows/terraform-vpc-flow-logs-validation.yml)
+
+These badges cover the eight projects with dedicated GitHub Actions workflows. The IAM and VPC segmentation examples have separate documented validation history. Badge status is workflow-specific and should not be interpreted as a security certification or proof of deployment.
+
 ## Core engineering areas
 
 - **Cloud security:** IAM and access-control principles, network security, security-group review, infrastructure hardening and security analysis.
