@@ -32,3 +32,9 @@ variable "log_group_name" {
   type        = string
   default     = "/aws/cloudtrail/security-monitoring"
 }
+
+variable "skip_aws_provider_validation" {
+  description = "Skip AWS credential, account ID and metadata checks for an offline plan only. Keep false for normal use."
+  type        = bool
+  default     = false
+}
