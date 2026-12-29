@@ -100,7 +100,7 @@ variable "database_port" {
 variable "tags" {
   description = "Tags applied to supported resources."
   type        = map(string)
-  default     = {
+  default = {
     Project     = "vpc-network-segmentation"
     Environment = "portfolio"
     ManagedBy   = "Terraform"
