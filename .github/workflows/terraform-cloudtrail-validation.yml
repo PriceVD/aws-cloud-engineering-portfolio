@@ -34,7 +34,7 @@ jobs:
       - name: Show Terraform formatter output
         run: |
           terraform fmt -recursive
-          git diff -- projects/cloudtrail-security-monitoring/main.tf
+          git diff -- main.tf
 
       - name: Check formatting
         run: terraform fmt -check -recursive
@@ -47,3 +47,8 @@ jobs:
 
       - name: Review execution plan
         run: terraform plan -input=false -lock=false
+        env:
+          AWS_ACCESS_KEY_ID: testing
+          AWS_SECRET_ACCESS_KEY: testing
+          AWS_DEFAULT_REGION: af-south-1
+          AWS_EC2_METADATA_DISABLED: true
