@@ -5,9 +5,9 @@ resource "aws_s3_bucket" "config" {
   force_destroy = false
 
   tags = {
-    Project     = "aws-config-compliance-monitoring"
-    ManagedBy   = "Terraform"
-    Purpose     = "AWS Config configuration history and snapshots"
+    Project   = "aws-config-compliance-monitoring"
+    ManagedBy = "Terraform"
+    Purpose   = "AWS Config configuration history and snapshots"
   }
 }
 
