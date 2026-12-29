@@ -51,8 +51,8 @@ resource "aws_sns_topic_policy" "allow_eventbridge" {
         Principal = {
           Service = "events.amazonaws.com"
         }
-        Action   = "sns:Publish"
-        Resource = aws_sns_topic.findings.arn
+        Action    = "sns:Publish"
+        Resource  = aws_sns_topic.findings.arn
         Condition = {
           ArnEquals = {
             "aws:SourceArn" = aws_cloudwatch_event_rule.guardduty_findings.arn
