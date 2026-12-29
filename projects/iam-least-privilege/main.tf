@@ -38,14 +38,14 @@ data "aws_iam_policy_document" "s3_read_only" {
     sid       = "ListOnlyConfiguredBucket"
     effect    = "Allow"
     actions   = ["s3:ListBucket"]
-    resources = [var.bucket_arn]
+    resources = [local.bucket_arn]
   }
 
   statement {
     sid       = "ReadObjectsOnlyInConfiguredBucket"
     effect    = "Allow"
     actions   = ["s3:GetObject"]
-    resources = ["${var.bucket_arn}/*"]
+    resources = ["${local.bucket_arn}/*"]
   }
 }
 
