@@ -101,7 +101,9 @@ My approach is to understand the intended architecture, identify trust boundarie
 
 ## About
 
-I am an AWS Cloud Engineer with a background in cloud support and systems engineering, and a growing focus on cloud security. My experience spans Windows-based cloud services, infrastructure troubleshooting, networking, identity, storage and security-related technologies. I am continuing to deepen my capabilities through practical lab work, Terraform, security analysis and structured technical documentation.
+I am an AWS Cloud Engineer with a background in cloud support, systems engineering and data engineering, and a growing focus on cloud security. Since 2022, my AWS work has centred on Windows-based cloud services and technical support, including infrastructure troubleshooting across networking, identity, directory services, end-user computing and storage. Earlier data-engineering experience adds a complementary perspective on data platforms and operational problem-solving.
+
+A differentiator in my technical background is the combination of AWS cloud services with Windows and Microsoft Active Directory-related troubleshooting, alongside exposure to security technologies and environments involving firewalls, IDS/IPS, DDoS protection, HSMs and PCI-related controls. I am building on that foundation through focused Terraform projects covering IAM, network segmentation, encryption, monitoring and event routing. The Terraform examples are documented as plan-only work and are not presented as deployed AWS infrastructure.
 
 ## Repository safety
 
