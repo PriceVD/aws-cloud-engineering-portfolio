@@ -1,0 +1,12 @@
+# Copy this file to terraform.tfvars and adjust for your environment.
+# Use an IP range you control; do not leave a broad ingress range in production.
+
+aws_region        = "af-south-1"
+name_prefix       = "portfolio-segmented"
+allowed_ingress_cidrs = ["203.0.113.10/32"]
+
+tags = {
+  Project     = "vpc-network-segmentation"
+  Environment = "portfolio"
+  ManagedBy   = "Terraform"
+}
