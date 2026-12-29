@@ -21,6 +21,48 @@ I approach cloud infrastructure with security as a design and operational consid
 
 My broader technical exposure includes security technologies and environments involving firewalls, IDS/IPS, DDoS protection, HSMs and PCI-related controls. The portfolio distinguishes this professional exposure from the specific configurations and validation demonstrated in the lab.
 
+## Security project architecture at a glance
+
+The diagram below summarises the security patterns explored across the Terraform projects. These are **separate, independently validated examples**; the arrows show conceptual relationships, not a single deployed or integrated AWS environment.
+
+```mermaid
+flowchart TB
+    subgraph PREVENT["Preventive controls"]
+        IAM["IAM least privilege<br/>Workload role and scoped permissions"]
+        VPC["VPC segmentation<br/>Ingress → application → data"]
+        KMS["KMS encryption<br/>Key policy, rotation and SSE-KMS"]
+        SM["Secrets Manager<br/>Scoped secret retrieval"]
+    end
+
+    subgraph DETECT["Visibility and detection"]
+        CT["CloudTrail<br/>Management event logging"]
+        GD["GuardDuty<br/>Threat findings"]
+        CFG["AWS Config<br/>Managed configuration rules"]
+        FL["VPC Flow Logs<br/>Network traffic records"]
+        SH["Security Hub<br/>Security posture findings"]
+    end
+
+    subgraph RESPOND["Event routing and triage"]
+        EB["EventBridge<br/>Finding and event matching"]
+        SNS["SNS<br/>Notification destination"]
+        SQS["Encrypted SQS + DLQ<br/>Triage event intake"]
+        CW["CloudWatch<br/>Metrics and alarms"]
+    end
+
+    IAM -. "workload access pattern" .-> SM
+    VPC -. "network boundary pattern" .-> FL
+    CT --> CW
+    GD --> EB
+    SH --> EB
+    FL --> CW
+    CFG --> SH
+    EB --> SNS
+    EB --> SQS
+    CW --> SNS
+```
+
+The examples demonstrate preventive, detective and response-routing design patterns. They do not establish that a complete security operations platform is deployed. Individual project READMEs describe exact resource scope, validation and limitations.
+
 ## Portfolio guide
 
 | Document / project | What it covers |
