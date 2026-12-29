@@ -1,0 +1,39 @@
+name: Terraform validation - incident response event routing
+on:
+  pull_request:
+    paths:
+      - "projects/incident-response-event-routing/**"
+      - ".github/workflows/terraform-incident-response-validation.yml"
+  push:
+    branches:
+      - security/incident-response-event-routing
+    paths:
+      - "projects/incident-response-event-routing/**"
+      - ".github/workflows/terraform-incident-response-validation.yml"
+permissions:
+  contents: read
+jobs:
+  terraform:
+    name: Format, validate and plan
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/incident-response-event-routing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - name: Check formatting
+        run: terraform fmt -diff -check -recursive
+      - name: Initialize providers
+        run: terraform init -backend=false -input=false
+      - name: Validate configuration
+        run: terraform validate
+      - name: Review execution plan
+        run: terraform plan -input=false -lock=false -var=skip_aws_provider_validation=true
+        env:
+          AWS_ACCESS_KEY_ID: testing
+          AWS_SECRET_ACCESS_KEY: testing
+          AWS_DEFAULT_REGION: af-south-1
+          AWS_EC2_METADATA_DISABLED: true
