@@ -40,9 +40,9 @@ resource "aws_iam_role" "workload" {
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Effect = "Allow"
+      Effect    = "Allow"
       Principal = { Service = "ec2.amazonaws.com" }
-      Action = "sts:AssumeRole"
+      Action    = "sts:AssumeRole"
     }]
   })
   tags = {
@@ -137,7 +137,7 @@ data "aws_iam_policy_document" "encrypted_data" {
 }
 
 resource "aws_s3_bucket_policy" "encrypted_data" {
-  bucket = aws_s3_bucket.encrypted_data.id
-  policy = data.aws_iam_policy_document.encrypted_data.json
+  bucket     = aws_s3_bucket.encrypted_data.id
+  policy     = data.aws_iam_policy_document.encrypted_data.json
   depends_on = [aws_s3_bucket_public_access_block.encrypted_data]
 }
