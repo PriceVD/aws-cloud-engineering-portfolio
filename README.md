@@ -1,25 +1,32 @@
-# AWS Cloud Engineering Portfolio
+# AWS Cloud Engineering & Security Portfolio
 
-A practical portfolio demonstrating AWS infrastructure operations, Windows-based cloud services, networking, identity, storage, security analysis, and Infrastructure as Code (IaC) design.
+A practical portfolio focused on AWS cloud engineering, infrastructure operations and security-minded design. It documents work across cloud infrastructure, Windows-based services, networking, identity, storage, troubleshooting, security analysis and Infrastructure as Code (IaC).
 
-This repository is a curated, public-facing companion to a more detailed private engineering lab. It focuses on technical approach, documented design decisions, validation, and lessons learned without publishing account-specific or environment-sensitive information.
+This repository is a curated, public-facing companion to a more detailed private engineering lab. It focuses on technical approach, documented design decisions, validation, security considerations and lessons learned without publishing account-specific or environment-sensitive information.
 
-## Engineering areas
+## Core engineering areas
 
+- **Cloud security:** IAM and access-control principles, network security, security-group review, infrastructure hardening and security analysis.
 - **AWS infrastructure:** EC2, VPC, S3, RDS, CloudWatch, Lambda, CloudFront and SNS.
+- **Network and threat protection:** networking, routing, DNS, firewalls, IDS/IPS and DDoS-protection concepts and operational exposure.
+- **Identity and authentication:** AWS IAM, AWS Directory Service, Microsoft Active Directory integrations and authentication troubleshooting.
 - **End-user computing:** Amazon WorkSpaces and Amazon AppStream 2.0.
 - **Storage:** Amazon FSx for Windows File Server and FSx for NetApp ONTAP.
-- **Identity:** AWS IAM, AWS Directory Service and Microsoft Active Directory integrations.
-- **Networking:** VPC design, routing, connectivity analysis, DNS and security controls.
 - **Automation and IaC:** Terraform modules, formatting, planning and static analysis.
 - **Operations:** structured troubleshooting, diagnostic evidence, root-cause analysis and customer communication.
+
+## Security-minded engineering approach
+
+I approach cloud infrastructure with security as a design and operational consideration. Key areas of focus include least-privilege access, reducing unnecessary network exposure, reviewing authentication dependencies, protecting infrastructure configuration, monitoring important events and validating changes before deployment.
+
+My broader technical exposure includes security technologies and environments involving firewalls, IDS/IPS, DDoS protection, HSMs and PCI-related controls. The portfolio distinguishes this professional exposure from the specific configurations and validation demonstrated in the lab.
 
 ## Portfolio guide
 
 | Document | What it covers |
 |---|---|
 | [Architecture overview](docs/architecture.md) | Logical lab architecture and design boundaries |
-| [AWS services and operations](docs/aws-services-and-operations.md) | Services, support areas and operational problem-solving |
+| [AWS services and operations](docs/aws-services-and-operations.md) | Services, support areas, security considerations and operational problem-solving |
 | [Terraform work](docs/terraform-work.md) | Reusable examples, plan results and validation approach |
 | [Security review](docs/security-review.md) | Security observations, risk areas and improvement themes |
 | [Recruiter guide](docs/recruiter-guide.md) | Suggested reading path and interview discussion topics |
@@ -33,14 +40,15 @@ This portfolio distinguishes between hands-on AWS lab configuration and Terrafor
 - The Terraform plans documented here were reviewed but **not applied**. They must not be interpreted as deployed Terraform-managed infrastructure.
 - A successful validation workflow demonstrates that configured checks ran; it is not a certification of security or production readiness.
 - No claim is made that every possible cross-region path or application flow has been end-to-end tested.
+- Security observations are engineering review notes, not evidence of a formal audit, penetration test or compliance certification.
 
 ## Engineering approach
 
-My approach is to understand the intended architecture, gather relevant diagnostic evidence, isolate the failing layer, validate assumptions, and communicate findings and remediation options clearly. I aim to make infrastructure understandable and repeatable while documenting limitations and areas for improvement.
+My approach is to understand the intended architecture, identify trust boundaries, gather relevant diagnostic evidence, isolate the failing layer, evaluate security implications, validate assumptions and communicate findings and remediation options clearly. I aim to make infrastructure understandable and repeatable while documenting limitations and areas for improvement.
 
 ## About
 
-I am an AWS Cloud Engineer with experience in cloud support and systems engineering. My work spans Windows-based cloud services, infrastructure troubleshooting, networking, identity, storage and security. I am continuing to deepen my cloud engineering capabilities through practical lab work, Terraform and structured technical documentation.
+I am an AWS Cloud Engineer with a background in cloud support and systems engineering, and a growing focus on cloud security. My experience spans Windows-based cloud services, infrastructure troubleshooting, networking, identity, storage and security-related technologies. I am continuing to deepen my capabilities through practical lab work, Terraform, security analysis and structured technical documentation.
 
 ## Repository safety
 
