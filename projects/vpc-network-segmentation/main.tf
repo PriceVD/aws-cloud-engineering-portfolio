@@ -20,23 +20,37 @@ locals {
     var.data_subnet_cidrs
   )
 
-  subnet_cidrs_within_vpc = try(alltrue([
-    for cidr in local.all_subnet_cidrs :
-    cidrcontains(var.vpc_cidr, cidrhost(cidr, 0)) &&
-    cidrcontains(var.vpc_cidr, cidrhost(cidr, -1))
-  ]), false)
+  # Convert IPv4 CIDRs into numeric start/end addresses using Terraform built-ins.
+  vpc_start = sum([
+    for index, octet in split(".", cidrhost(var.vpc_cidr, 0)) :
+    tonumber(octet) * pow(256, 3 - index)
+  ])
+  vpc_end = local.vpc_start + pow(2, 32 - tonumber(split("/", var.vpc_cidr)[1])) - 1
 
-  subnet_cidrs_non_overlapping = try(alltrue(flatten([
-    for i, cidr in local.all_subnet_cidrs : [
-      for j, other in local.all_subnet_cidrs :
-      i >= j ? true : !(
-        cidrcontains(cidr, cidrhost(other, 0)) ||
-        cidrcontains(cidr, cidrhost(other, -1)) ||
-        cidrcontains(other, cidrhost(cidr, 0)) ||
-        cidrcontains(other, cidrhost(cidr, -1))
-      )
+  subnet_ranges = [
+    for cidr in local.all_subnet_cidrs : {
+      start = sum([
+        for index, octet in split(".", cidrhost(cidr, 0)) :
+        tonumber(octet) * pow(256, 3 - index)
+      ])
+      end = sum([
+        for index, octet in split(".", cidrhost(cidr, 0)) :
+        tonumber(octet) * pow(256, 3 - index)
+      ]) + pow(2, 32 - tonumber(split("/", cidr)[1])) - 1
+    }
+  ]
+
+  subnet_cidrs_within_vpc = alltrue([
+    for subnet in local.subnet_ranges :
+    subnet.start >= local.vpc_start && subnet.end <= local.vpc_end
+  ])
+
+  subnet_cidrs_non_overlapping = alltrue(flatten([
+    for i, subnet in local.subnet_ranges : [
+      for j, other in local.subnet_ranges :
+      i >= j ? true : subnet.end < other.start || other.end < subnet.start
     ]
-  ])), false)
+  ]))
 
   subnets = {
     public_a = {
