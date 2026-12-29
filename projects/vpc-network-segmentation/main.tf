@@ -14,6 +14,30 @@ provider "aws" {
 }
 
 locals {
+  all_subnet_cidrs = concat(
+    var.public_subnet_cidrs,
+    var.app_subnet_cidrs,
+    var.data_subnet_cidrs
+  )
+
+  subnet_cidrs_within_vpc = try(alltrue([
+    for cidr in local.all_subnet_cidrs :
+    cidrcontains(var.vpc_cidr, cidrhost(cidr, 0)) &&
+    cidrcontains(var.vpc_cidr, cidrhost(cidr, -1))
+  ]), false)
+
+  subnet_cidrs_non_overlapping = try(alltrue(flatten([
+    for i, cidr in local.all_subnet_cidrs : [
+      for j, other in local.all_subnet_cidrs :
+      i >= j ? true : !(
+        cidrcontains(cidr, cidrhost(other, 0)) ||
+        cidrcontains(cidr, cidrhost(other, -1)) ||
+        cidrcontains(other, cidrhost(cidr, 0)) ||
+        cidrcontains(other, cidrhost(cidr, -1))
+      )
+    ]
+  ])), false)
+
   subnets = {
     public_a = {
       cidr = var.public_subnet_cidrs[0]
@@ -52,6 +76,18 @@ resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
   enable_dns_support   = true
   enable_dns_hostnames = true
+
+  lifecycle {
+    precondition {
+      condition     = local.subnet_cidrs_within_vpc
+      error_message = "Every public, application, and data subnet CIDR must be fully contained within vpc_cidr."
+    }
+
+    precondition {
+      condition     = local.subnet_cidrs_non_overlapping
+      error_message = "All public, application, and data subnet CIDRs must be non-overlapping."
+    }
+  }
 
   tags = merge(var.tags, {
     Name = "${var.name_prefix}-vpc"
