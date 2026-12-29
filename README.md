@@ -72,6 +72,7 @@ The examples demonstrate preventive, detective and response-routing design patte
 | [Terraform project catalogue](docs/terraform-project-catalogue.md) | What was built and the engineering concepts demonstrated by all ten projects |
 | [Security review](docs/security-review.md) | Security principles, risk areas and improvement themes |
 | [Security design review observations](docs/security-design-review-observations.md) | Prioritised design observations, rationale and recommended next steps (not live findings) |
+| [VPC segmentation case study](docs/case-studies/vpc-network-segmentation.md) | Detailed design rationale, traffic boundaries, validation evidence and trade-offs |
 | [Recruiter guide](docs/recruiter-guide.md) | Suggested reading path, project catalogue and interview discussion topics |
 | [IAM least privilege](projects/iam-least-privilege/README.md) | EC2 workload role with bucket-scoped S3 read permissions |
 | [VPC network segmentation](projects/vpc-network-segmentation/README.md) | Public ingress, private application and isolated data subnet tiers |
