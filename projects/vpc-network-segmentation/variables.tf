@@ -38,8 +38,8 @@ variable "public_subnet_cidrs" {
   default     = ["10.20.0.0/24", "10.20.1.0/24"]
 
   validation {
-    condition     = length(var.public_subnet_cidrs) == 2
-    error_message = "Provide exactly two public subnet CIDRs."
+    condition     = length(var.public_subnet_cidrs) == 2 && length(distinct(var.public_subnet_cidrs)) == 2 && alltrue([for cidr in var.public_subnet_cidrs : can(cidrnetmask(cidr))])
+    error_message = "Provide exactly two distinct, valid IPv4 public subnet CIDRs."
   }
 }
 
@@ -49,8 +49,8 @@ variable "app_subnet_cidrs" {
   default     = ["10.20.10.0/24", "10.20.11.0/24"]
 
   validation {
-    condition     = length(var.app_subnet_cidrs) == 2
-    error_message = "Provide exactly two application subnet CIDRs."
+    condition     = length(var.app_subnet_cidrs) == 2 && length(distinct(var.app_subnet_cidrs)) == 2 && alltrue([for cidr in var.app_subnet_cidrs : can(cidrnetmask(cidr))])
+    error_message = "Provide exactly two distinct, valid IPv4 application subnet CIDRs."
   }
 }
 
@@ -60,8 +60,8 @@ variable "data_subnet_cidrs" {
   default     = ["10.20.20.0/24", "10.20.21.0/24"]
 
   validation {
-    condition     = length(var.data_subnet_cidrs) == 2
-    error_message = "Provide exactly two data subnet CIDRs."
+    condition     = length(var.data_subnet_cidrs) == 2 && length(distinct(var.data_subnet_cidrs)) == 2 && alltrue([for cidr in var.data_subnet_cidrs : can(cidrnetmask(cidr))])
+    error_message = "Provide exactly two distinct, valid IPv4 data subnet CIDRs."
   }
 }
 
