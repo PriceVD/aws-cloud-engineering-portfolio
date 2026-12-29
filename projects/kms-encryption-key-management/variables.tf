@@ -3,6 +3,17 @@ variable "aws_region" {
   type        = string
   default     = "af-south-1"
 }
+variable "account_id" {
+  description = "12-digit AWS account ID used in the KMS key policy. Replace the example before deployment."
+  type        = string
+  default     = "123456789012"
+
+  validation {
+    condition     = can(regex("^[0-9]{12}$", var.account_id))
+    error_message = "account_id must be a 12-digit AWS account ID."
+  }
+}
+
 variable "kms_key_deletion_window_in_days" {
   description = "Waiting period before a scheduled KMS key deletion."
   type        = number
