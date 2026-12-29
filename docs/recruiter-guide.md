@@ -9,7 +9,9 @@ If you are reviewing this portfolio for a cloud engineering role, the following 
 3. **[AWS services and operations](aws-services-and-operations.md):** service exposure and troubleshooting approach.
 4. **[Terraform work](terraform-work.md):** examples, plan review and validation practices.
 5. **[Security review](security-review.md):** security observations, limitations and improvement priorities.
-6. **[VPC segmentation case study](case-studies/vpc-network-segmentation.md):** a deeper walkthrough of network boundaries, Terraform decisions and validation limits.
+6. **[Terraform project catalogue](terraform-project-catalogue.md):** what each project builds and the engineering concepts it demonstrates.
+7. **[Security design review observations](security-design-review-observations.md):** prioritised design considerations and recommended follow-up work, not live findings.
+8. **[VPC segmentation case study](case-studies/vpc-network-segmentation.md):** a deeper walkthrough of network boundaries, Terraform decisions and validation limits.
 
 ## Project catalogue
 
