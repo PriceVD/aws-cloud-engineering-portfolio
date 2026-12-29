@@ -59,11 +59,17 @@ This work demonstrates Terraform authoring and validation practices. It does not
 
 ## Security-focused Terraform projects
 
-The public repository also contains focused security examples:
+The public repository contains ten independently documented security-focused Terraform examples:
 
-- **IAM least privilege:** an EC2 role with bucket-scoped S3 read permissions.
-- **VPC network segmentation:** public, private application and isolated data tiers with restricted traffic flows.
-- **CloudTrail security monitoring:** multi-Region management-event logging with selected CloudWatch detections and SNS alert routing.
-- **GuardDuty EventBridge alerting:** a regional GuardDuty detector with severity-filtered findings routed to an SNS topic through EventBridge.
+- **IAM least privilege:** an EC2 workload role with bucket-scoped S3 read permissions.
+- **VPC network segmentation:** public ingress, private application and isolated data tiers with restricted traffic flows.
+- **CloudTrail security monitoring:** multi-Region management-event logging with selected CloudWatch detections.
+- **GuardDuty EventBridge alerting:** severity-filtered GuardDuty findings routed to SNS.
+- **AWS Config compliance monitoring:** configuration recording and selected managed security rules.
+- **KMS encryption and key management:** a customer-managed KMS key, rotation and S3 SSE-KMS defaults.
+- **VPC Flow Logs monitoring:** network-flow visibility, rejected-traffic metrics and CloudWatch alerting.
+- **Security Hub posture management:** Foundational Security Best Practices findings routed through EventBridge.
+- **Secrets Manager credentials:** secret metadata and narrowly scoped workload retrieval permissions.
+- **Incident response event routing:** selected authentication and authorization events routed to encrypted SQS queues with a dead-letter path.
 
-These are independently documented Terraform examples. Their plans and CI checks are not evidence of deployment; no `terraform apply` has been run for these portfolio projects.
+Each project is a focused design example, not a deployed end-to-end security platform. CI formatting, initialization, validation and offline plan checks do not prove live AWS behavior. No `terraform apply` has been run for these portfolio projects. See the individual project READMEs for exact scope and limitations.
