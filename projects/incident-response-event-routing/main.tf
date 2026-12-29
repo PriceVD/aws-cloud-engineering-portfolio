@@ -45,11 +45,11 @@ resource "aws_sqs_queue_policy" "allow_eventbridge" {
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Sid    = "AllowNamedEventBridgeRules"
-      Effect = "Allow"
+      Sid       = "AllowNamedEventBridgeRules"
+      Effect    = "Allow"
       Principal = { Service = "events.amazonaws.com" }
-      Action   = "sqs:SendMessage"
-      Resource = aws_sqs_queue.triage.arn
+      Action    = "sqs:SendMessage"
+      Resource  = aws_sqs_queue.triage.arn
       Condition = {
         ArnEquals = {
           "aws:SourceArn" = [
@@ -62,18 +62,18 @@ resource "aws_sqs_queue_policy" "allow_eventbridge" {
   })
 }
 resource "aws_cloudwatch_event_target" "console_login_failure" {
-  rule           = aws_cloudwatch_event_rule.console_login_failure.name
-  target_id      = "incident-triage-queue"
-  arn            = aws_sqs_queue.triage.arn
+  rule      = aws_cloudwatch_event_rule.console_login_failure.name
+  target_id = "incident-triage-queue"
+  arn       = aws_sqs_queue.triage.arn
   dead_letter_config {
     arn = aws_sqs_queue.dead_letter.arn
   }
   depends_on = [aws_sqs_queue_policy.allow_eventbridge]
 }
 resource "aws_cloudwatch_event_target" "unauthorized_api_calls" {
-  rule           = aws_cloudwatch_event_rule.unauthorized_api_calls.name
-  target_id      = "incident-triage-queue"
-  arn            = aws_sqs_queue.triage.arn
+  rule      = aws_cloudwatch_event_rule.unauthorized_api_calls.name
+  target_id = "incident-triage-queue"
+  arn       = aws_sqs_queue.triage.arn
   dead_letter_config {
     arn = aws_sqs_queue.dead_letter.arn
   }
@@ -83,10 +83,10 @@ resource "aws_sns_topic" "incident_operations" {
   name = "security-incident-operations-alerts"
 }
 resource "aws_cloudwatch_metric_alarm" "delivery_failures" {
-  alarm_name          = "security-incident-event-delivery-failures"
-  alarm_description   = "One or more incident events could not be delivered to the triage queue."
-  namespace           = "AWS/SQS"
-  metric_name         = "ApproximateNumberOfMessagesVisible"
+  alarm_name        = "security-incident-event-delivery-failures"
+  alarm_description = "One or more incident events could not be delivered to the triage queue."
+  namespace         = "AWS/SQS"
+  metric_name       = "ApproximateNumberOfMessagesVisible"
   dimensions = {
     QueueName = aws_sqs_queue.dead_letter.name
   }
