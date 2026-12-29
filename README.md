@@ -29,6 +29,7 @@ My broader technical exposure includes security technologies and environments in
 | [AWS services and operations](docs/aws-services-and-operations.md) | Services, support areas, security considerations and operational problem-solving |
 | [Terraform work](docs/terraform-work.md) | Reusable examples, plan results and validation approach |
 | [Security review](docs/security-review.md) | Security observations, risk areas and improvement themes |
+| [IAM least-privilege project](projects/iam-least-privilege/README.md) | Terraform example for an EC2 role with bucket-scoped S3 read access |
 | [Recruiter guide](docs/recruiter-guide.md) | Suggested reading path and interview discussion topics |
 
 ## Important implementation boundaries
