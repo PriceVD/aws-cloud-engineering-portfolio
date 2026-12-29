@@ -10,6 +10,23 @@ If you are reviewing this portfolio for a cloud engineering role, the following 
 4. **[Terraform work](terraform-work.md):** examples, plan review and validation practices.
 5. **[Security review](security-review.md):** security observations, limitations and improvement priorities.
 
+## Project catalogue
+
+The ten focused Terraform examples are linked below. Each README explains its architecture, security decisions, validation and limitations.
+
+1. [IAM least privilege](../projects/iam-least-privilege/README.md)
+2. [VPC network segmentation](../projects/vpc-network-segmentation/README.md)
+3. [CloudTrail security monitoring](../projects/cloudtrail-security-monitoring/README.md)
+4. [GuardDuty threat detection and EventBridge alerting](../projects/guardduty-eventbridge-alerting/README.md)
+5. [AWS Config compliance monitoring](../projects/aws-config-compliance-monitoring/README.md)
+6. [KMS encryption and key management](../projects/kms-encryption-key-management/README.md)
+7. [VPC Flow Logs and network monitoring](../projects/vpc-flow-logs-monitoring/README.md)
+8. [Security Hub posture management](../projects/security-hub-posture-management/README.md)
+9. [Secrets Manager and secure credentials](../projects/secrets-manager-credentials/README.md)
+10. [Incident response event routing](../projects/incident-response-event-routing/README.md)
+
+For a short interview walkthrough, start with IAM least privilege, VPC network segmentation, then CloudTrail or GuardDuty. These give a clear progression from preventive controls to network boundaries and detection.
+
 ## Topics I can discuss
 
 - Troubleshooting Windows-based AWS workloads.
