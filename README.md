@@ -69,7 +69,8 @@ The examples demonstrate preventive, detective and response-routing design patte
 | [Architecture overview](docs/architecture.md) | Logical lab architecture and design boundaries |
 | [AWS services and operations](docs/aws-services-and-operations.md) | Services, support areas, security considerations and operational problem-solving |
 | [Terraform work](docs/terraform-work.md) | Terraform examples, plan results and validation approach |
-| [Security review](docs/security-review.md) | Security observations, risk areas and improvement themes |
+| [Security review](docs/security-review.md) | Security principles, risk areas and improvement themes |
+| [Security design review observations](docs/security-design-review-observations.md) | Prioritised design observations, rationale and recommended next steps (not live findings) |
 | [Recruiter guide](docs/recruiter-guide.md) | Suggested reading path, project catalogue and interview discussion topics |
 | [IAM least privilege](projects/iam-least-privilege/README.md) | EC2 workload role with bucket-scoped S3 read permissions |
 | [VPC network segmentation](projects/vpc-network-segmentation/README.md) | Public ingress, private application and isolated data subnet tiers |
