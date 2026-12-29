@@ -31,6 +31,11 @@ jobs:
         with:
           terraform_version: 1.9.8
 
+      - name: Show Terraform formatter output
+        run: |
+          terraform fmt -recursive
+          git diff -- projects/cloudtrail-security-monitoring/main.tf
+
       - name: Check formatting
         run: terraform fmt -check -recursive
 
