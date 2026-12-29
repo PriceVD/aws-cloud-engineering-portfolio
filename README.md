@@ -23,17 +23,23 @@ My broader technical exposure includes security technologies and environments in
 
 ## Portfolio guide
 
-| Document | What it covers |
+| Document / project | What it covers |
 |---|---|
 | [Architecture overview](docs/architecture.md) | Logical lab architecture and design boundaries |
 | [AWS services and operations](docs/aws-services-and-operations.md) | Services, support areas, security considerations and operational problem-solving |
-| [Terraform work](docs/terraform-work.md) | Reusable examples, plan results and validation approach |
+| [Terraform work](docs/terraform-work.md) | Terraform examples, plan results and validation approach |
 | [Security review](docs/security-review.md) | Security observations, risk areas and improvement themes |
-| [IAM least-privilege project](projects/iam-least-privilege/README.md) | Terraform example for an EC2 role with bucket-scoped S3 read access |
-| [VPC network segmentation project](projects/vpc-network-segmentation/README.md) | Segmented VPC design with public, private application and isolated data tiers |
-| [CloudTrail security monitoring project](projects/cloudtrail-security-monitoring/README.md) | Multi-Region activity logging, CloudWatch security-event detection and SNS alert routing |
-| [GuardDuty threat detection project](projects/guardduty-eventbridge-alerting/README.md) | GuardDuty findings filtered by severity and routed through EventBridge to SNS |
-| [Recruiter guide](docs/recruiter-guide.md) | Suggested reading path and interview discussion topics |
+| [Recruiter guide](docs/recruiter-guide.md) | Suggested reading path, project catalogue and interview discussion topics |
+| [IAM least privilege](projects/iam-least-privilege/README.md) | EC2 workload role with bucket-scoped S3 read permissions |
+| [VPC network segmentation](projects/vpc-network-segmentation/README.md) | Public ingress, private application and isolated data subnet tiers |
+| [CloudTrail security monitoring](projects/cloudtrail-security-monitoring/README.md) | Multi-Region management-event logging and selected CloudWatch detections |
+| [GuardDuty threat detection](projects/guardduty-eventbridge-alerting/README.md) | Severity-filtered GuardDuty findings routed through EventBridge |
+| [AWS Config compliance monitoring](projects/aws-config-compliance-monitoring/README.md) | Configuration recording and selected managed security rules |
+| [KMS encryption and key management](projects/kms-encryption-key-management/README.md) | Customer-managed KMS key design and S3 SSE-KMS configuration |
+| [VPC Flow Logs monitoring](projects/vpc-flow-logs-monitoring/README.md) | VPC traffic logging, rejected-traffic metric and alarm |
+| [Security Hub posture management](projects/security-hub-posture-management/README.md) | Foundational Security Best Practices findings and event routing |
+| [Secrets Manager credentials](projects/secrets-manager-credentials/README.md) | Secret metadata and narrowly scoped workload retrieval permissions |
+| [Incident response event routing](projects/incident-response-event-routing/README.md) | EventBridge-to-SQS security event intake, DLQ and alarm pattern |
 
 ## Important implementation boundaries
 
