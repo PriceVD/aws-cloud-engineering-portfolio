@@ -1,26 +1,28 @@
-# Security Review
+# Cloud Security Review
 
 ## Purpose
 
-Security review is treated as an ongoing engineering activity rather than a one-time pass/fail result. The themes below reflect areas identified for review and improvement across the lab and Terraform examples.
+Security review is treated as an ongoing engineering activity rather than a one-time pass/fail result. This document records the security principles, risk areas and improvement priorities considered across the lab and Terraform examples.
 
 This is a sanitized summary. It intentionally excludes account identifiers, resource identifiers, IP addresses, internal DNS names, ARNs, credentials and other environment-specific details.
 
-## Review themes
+## Security domains
 
-### Network exposure
-
-- Review inbound rules for unnecessary public exposure.
-- Prefer narrowly scoped source ranges and required ports over broad access.
-- Confirm that outbound rules reflect workload requirements.
-- Check route tables and network paths alongside security-group rules; a restrictive rule alone does not establish end-to-end isolation.
-
-### Identity and permissions
+### Identity and access management
 
 - Apply least-privilege principles to IAM policies and roles.
 - Review broad or wildcard permissions and narrow actions and resources where practical.
 - Separate administrative access from workload permissions.
 - Review directory integration and authentication dependencies as part of the access-control design.
+- Consider how access is granted, monitored, reviewed and recovered.
+
+### Network security and exposure
+
+- Review inbound rules for unnecessary public exposure.
+- Prefer narrowly scoped source ranges and required ports over broad access.
+- Confirm that outbound rules reflect workload requirements.
+- Check route tables and network paths alongside security-group rules; a restrictive rule alone does not establish end-to-end isolation.
+- Consider segmentation and trust boundaries when assessing connectivity.
 
 ### Authentication resilience
 
@@ -28,12 +30,17 @@ This is a sanitized summary. It intentionally excludes account identifiers, reso
 - Document operational recovery paths and dependency failure scenarios.
 - Avoid treating the presence of an MFA component as proof that every authentication path is protected or resilient.
 
+### Threat protection and security technologies
+
+My broader technical exposure includes environments and technologies involving firewalls, intrusion detection and prevention systems (IDS/IPS), DDoS protection, hardware security modules (HSMs) and PCI-related controls. These are included as areas of professional technical exposure; this document does not claim that the personal lab implements a complete enterprise security stack.
+
 ### Monitoring and operations
 
 - Define useful metrics, logs and alarms for important services.
 - Review alert thresholds, notification paths and ownership.
 - Distinguish insufficient monitoring data from evidence that a system is healthy.
 - Maintain a repeatable process for collecting diagnostic evidence during incidents.
+- Use monitoring evidence to support investigation and follow-up.
 
 ### Infrastructure as Code
 
@@ -41,6 +48,7 @@ This is a sanitized summary. It intentionally excludes account identifiers, reso
 - Review plan output before any apply operation.
 - Treat scanner findings as items for investigation, not as a complete measure of security.
 - Keep secrets and environment-specific values out of source control.
+- Validate changes in a controlled environment before considering deployment.
 
 ## Findings and limitations
 
@@ -59,4 +67,4 @@ Some examples intentionally demonstrate configuration patterns that require furt
 
 ## Security statement
 
-This document is an engineering review summary, not an audit, penetration test, compliance attestation or guarantee of production security.
+This document is an engineering review summary, not an audit, penetration test, compliance attestation or guarantee of production security. The documented principles and review areas demonstrate a security-minded engineering approach; they do not claim that every recommendation has already been implemented.
