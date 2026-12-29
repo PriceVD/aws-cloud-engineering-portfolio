@@ -22,7 +22,7 @@ resource "aws_cloudwatch_event_rule" "guardduty_findings" {
   description = "Routes GuardDuty findings at or above the configured severity to SNS."
 
   event_pattern = jsonencode({
-    source       = ["aws.guardduty"]
+    source        = ["aws.guardduty"]
     "detail-type" = ["GuardDuty Finding"]
     detail = {
       severity = [
