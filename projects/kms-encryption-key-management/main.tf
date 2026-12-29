@@ -1,4 +1,3 @@
-data "aws_caller_identity" "current" {}
 data "aws_partition" "current" {}
 
 resource "aws_kms_key" "data" {
@@ -16,7 +15,7 @@ resource "aws_kms_key" "data" {
       Sid    = "EnableAccountIAMPolicies"
       Effect = "Allow"
       Principal = {
-        AWS = "arn:${data.aws_partition.current.partition}:iam::${data.aws_caller_identity.current.account_id}:root"
+        AWS = "arn:${data.aws_partition.current.partition}:iam::${var.account_id}:root"
       }
       Action   = "kms:*"
       Resource = "*"
