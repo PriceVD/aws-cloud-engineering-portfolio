@@ -31,11 +31,6 @@ jobs:
         with:
           terraform_version: 1.9.8
 
-      - name: Show Terraform formatter output
-        run: |
-          terraform fmt -recursive
-          git diff -- main.tf
-
       - name: Check formatting
         run: terraform fmt -check -recursive
 
@@ -46,7 +41,7 @@ jobs:
         run: terraform validate
 
       - name: Review execution plan
-        run: terraform plan -input=false -lock=false
+        run: terraform plan -input=false -lock=false -var=skip_aws_provider_validation=true
         env:
           AWS_ACCESS_KEY_ID: testing
           AWS_SECRET_ACCESS_KEY: testing
