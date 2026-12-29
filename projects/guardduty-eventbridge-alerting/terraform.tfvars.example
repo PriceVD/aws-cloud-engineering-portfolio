@@ -1,0 +1,3 @@
+aws_region        = "af-south-1"
+alert_topic_name  = "guardduty-security-findings"
+minimum_severity  = 4

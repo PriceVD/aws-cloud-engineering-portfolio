@@ -32,6 +32,7 @@ My broader technical exposure includes security technologies and environments in
 | [IAM least-privilege project](projects/iam-least-privilege/README.md) | Terraform example for an EC2 role with bucket-scoped S3 read access |
 | [VPC network segmentation project](projects/vpc-network-segmentation/README.md) | Segmented VPC design with public, private application and isolated data tiers |
 | [CloudTrail security monitoring project](projects/cloudtrail-security-monitoring/README.md) | Multi-Region activity logging, CloudWatch security-event detection and SNS alert routing |
+| [GuardDuty threat detection project](projects/guardduty-eventbridge-alerting/README.md) | GuardDuty findings filtered by severity and routed through EventBridge to SNS |
 | [Recruiter guide](docs/recruiter-guide.md) | Suggested reading path and interview discussion topics |
 
 ## Important implementation boundaries
