@@ -2,27 +2,27 @@ locals {
   trail_arn = "arn:aws:cloudtrail:${var.aws_region}:${var.account_id}:trail/${var.trail_name}"
   security_event_metrics = {
     failed_console_logins = {
-      pattern = "{ ($.eventName = "ConsoleLogin") && ($.responseElements.ConsoleLogin = "Failure") }"
+      pattern = "{ ($.eventName = \"ConsoleLogin\") && ($.responseElements.ConsoleLogin = \"Failure\") }"
       name    = "FailedConsoleLogins"
       alarm   = "Failed console login attempts"
     }
     root_account_activity = {
-      pattern = "{ $.userIdentity.type = "Root" }"
+      pattern = "{ $.userIdentity.type = \"Root\" }"
       name    = "RootAccountActivity"
       alarm   = "Root account activity detected"
     }
     unauthorized_api_calls = {
-      pattern = "{ ($.errorCode = "AccessDenied") || ($.errorCode = "UnauthorizedOperation") }"
+      pattern = "{ ($.errorCode = \"AccessDenied\") || ($.errorCode = \"UnauthorizedOperation\") }"
       name    = "UnauthorizedApiCalls"
       alarm   = "Unauthorized API calls detected"
     }
     iam_policy_changes = {
-      pattern = "{ ($.eventSource = "iam.amazonaws.com") && (($.eventName = "CreateAccessKey") || ($.eventName = "CreateLoginProfile") || ($.eventName = "PutUserPolicy") || ($.eventName = "AttachUserPolicy") || ($.eventName = "PutRolePolicy") || ($.eventName = "AttachRolePolicy")) }"
+      pattern = "{ ($.eventSource = \"iam.amazonaws.com\") && (($.eventName = \"CreateAccessKey\") || ($.eventName = \"CreateLoginProfile\") || ($.eventName = \"PutUserPolicy\") || ($.eventName = \"AttachUserPolicy\") || ($.eventName = \"PutRolePolicy\") || ($.eventName = \"AttachRolePolicy\")) }"
       name    = "IamPolicyChanges"
       alarm   = "IAM access or policy changes detected"
     }
     security_group_changes = {
-      pattern = "{ ($.eventSource = "ec2.amazonaws.com") && (($.eventName = "AuthorizeSecurityGroupIngress") || ($.eventName = "AuthorizeSecurityGroupEgress") || ($.eventName = "RevokeSecurityGroupIngress") || ($.eventName = "RevokeSecurityGroupEgress")) }"
+      pattern = "{ ($.eventSource = \"ec2.amazonaws.com\") && (($.eventName = \"AuthorizeSecurityGroupIngress\") || ($.eventName = \"AuthorizeSecurityGroupEgress\") || ($.eventName = \"RevokeSecurityGroupIngress\") || ($.eventName = \"RevokeSecurityGroupEgress\")) }"
       name    = "SecurityGroupChanges"
       alarm   = "Security group rule changes detected"
     }
