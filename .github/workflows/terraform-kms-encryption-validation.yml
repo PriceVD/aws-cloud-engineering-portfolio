@@ -1,0 +1,44 @@
+name: Terraform validation - KMS encryption and key management
+
+on:
+  pull_request:
+    paths:
+      - "projects/kms-encryption-key-management/**"
+      - ".github/workflows/terraform-kms-encryption-validation.yml"
+  push:
+    branches:
+      - security/kms-encryption-key-management
+    paths:
+      - "projects/kms-encryption-key-management/**"
+      - ".github/workflows/terraform-kms-encryption-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Format, validate and plan
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/kms-encryption-key-management
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - name: Check formatting
+        run: terraform fmt -diff -check -recursive
+      - name: Initialize providers
+        run: terraform init -backend=false -input=false
+      - name: Validate configuration
+        run: terraform validate
+      - name: Review execution plan
+        run: terraform plan -input=false -lock=false -var=skip_aws_provider_validation=true
+        env:
+          AWS_ACCESS_KEY_ID: testing
+          AWS_SECRET_ACCESS_KEY: testing
+          AWS_DEFAULT_REGION: af-south-1
+          AWS_EC2_METADATA_DISABLED: true
