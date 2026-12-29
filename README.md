@@ -55,7 +55,6 @@ flowchart TB
     GD --> EB
     SH --> EB
     FL --> CW
-    CFG --> SH
     EB --> SNS
     EB --> SQS
     CW --> SNS
