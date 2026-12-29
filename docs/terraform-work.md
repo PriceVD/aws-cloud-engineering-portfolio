@@ -56,3 +56,14 @@ The recorded workflow completed its configured jobs. A historical Checkov baseli
 ## Safe interpretation
 
 This work demonstrates Terraform authoring and validation practices. It does not demonstrate that the examples have been applied, that live infrastructure is Terraform-managed, or that the configurations are production-ready.
+
+## Security-focused Terraform projects
+
+The public repository also contains focused security examples:
+
+- **IAM least privilege:** an EC2 role with bucket-scoped S3 read permissions.
+- **VPC network segmentation:** public, private application and isolated data tiers with restricted traffic flows.
+- **CloudTrail security monitoring:** multi-Region management-event logging with selected CloudWatch detections and SNS alert routing.
+- **GuardDuty EventBridge alerting:** a regional GuardDuty detector with severity-filtered findings routed to an SNS topic through EventBridge.
+
+These are independently documented Terraform examples. Their plans and CI checks are not evidence of deployment; no `terraform apply` has been run for these portfolio projects.
