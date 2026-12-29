@@ -46,12 +46,12 @@ resource "aws_sns_topic_policy" "allow_eventbridge" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid = "AllowEventBridgePublishFromGuardDutyRule"
+        Sid    = "AllowEventBridgePublishFromGuardDutyRule"
         Effect = "Allow"
         Principal = {
           Service = "events.amazonaws.com"
         }
-        Action = "sns:Publish"
+        Action   = "sns:Publish"
         Resource = aws_sns_topic.findings.arn
         Condition = {
           ArnEquals = {
