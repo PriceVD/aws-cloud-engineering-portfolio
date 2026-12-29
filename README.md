@@ -99,6 +99,20 @@ This portfolio distinguishes between hands-on AWS lab configuration and Terrafor
 
 My approach is to understand the intended architecture, identify trust boundaries, gather relevant diagnostic evidence, isolate the failing layer, evaluate security implications, validate assumptions and communicate findings and remediation options clearly. I aim to make infrastructure understandable and repeatable while documenting limitations and areas for improvement.
 
+## Current focus and roadmap
+
+The current focus is improving the quality of the engineering evidence and making each design easier to explain in a technical review.
+
+Planned next steps:
+
+1. **Strengthen design evidence:** document review observations, rationale, trade-offs and recommended remediation without presenting design notes as live security findings.
+2. **Improve validation depth:** evaluate additional static-analysis and linting checks, then document findings and remediation accurately.
+3. **Add operational test plans:** define how to verify alert delivery, event patterns, network paths and recovery behavior in a controlled AWS environment before relying on them.
+4. **Deepen selected security patterns:** further examine CloudTrail data-event scope, KMS administrator separation, workload identity boundaries and alert ownership.
+5. **Publish technical case studies:** write sanitized, evidence-based explanations of troubleshooting methods and architecture decisions.
+
+Any future live AWS testing or deployment will be treated as a separate activity, with explicit scope, cost review and approval. The existing Terraform projects remain plan-only until such work is deliberately authorized and completed.
+
 ## About
 
 I am an AWS Cloud Engineer with a background in cloud support, systems engineering and data engineering, and a growing focus on cloud security. Since 2022, my AWS work has centred on Windows-based cloud services and technical support, including infrastructure troubleshooting across networking, identity, directory services, end-user computing and storage. Earlier data-engineering experience adds a complementary perspective on data platforms and operational problem-solving.
