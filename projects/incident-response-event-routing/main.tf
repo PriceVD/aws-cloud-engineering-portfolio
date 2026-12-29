@@ -61,6 +61,27 @@ resource "aws_sqs_queue_policy" "allow_eventbridge" {
     }]
   })
 }
+resource "aws_sqs_queue_policy" "allow_eventbridge_dlq" {
+  queue_url = aws_sqs_queue.dead_letter.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid       = "AllowEventBridgeDeadLetterDelivery"
+      Effect    = "Allow"
+      Principal = { Service = "events.amazonaws.com" }
+      Action    = "sqs:SendMessage"
+      Resource  = aws_sqs_queue.dead_letter.arn
+      Condition = {
+        ArnEquals = {
+          "aws:SourceArn" = [
+            aws_cloudwatch_event_rule.console_login_failure.arn,
+            aws_cloudwatch_event_rule.unauthorized_api_calls.arn
+          ]
+        }
+      }
+    }]
+  })
+}
 resource "aws_cloudwatch_event_target" "console_login_failure" {
   rule      = aws_cloudwatch_event_rule.console_login_failure.name
   target_id = "incident-triage-queue"
@@ -68,7 +89,10 @@ resource "aws_cloudwatch_event_target" "console_login_failure" {
   dead_letter_config {
     arn = aws_sqs_queue.dead_letter.arn
   }
-  depends_on = [aws_sqs_queue_policy.allow_eventbridge]
+  depends_on = [
+    aws_sqs_queue_policy.allow_eventbridge,
+    aws_sqs_queue_policy.allow_eventbridge_dlq
+  ]
 }
 resource "aws_cloudwatch_event_target" "unauthorized_api_calls" {
   rule      = aws_cloudwatch_event_rule.unauthorized_api_calls.name
@@ -77,7 +101,10 @@ resource "aws_cloudwatch_event_target" "unauthorized_api_calls" {
   dead_letter_config {
     arn = aws_sqs_queue.dead_letter.arn
   }
-  depends_on = [aws_sqs_queue_policy.allow_eventbridge]
+  depends_on = [
+    aws_sqs_queue_policy.allow_eventbridge,
+    aws_sqs_queue_policy.allow_eventbridge_dlq
+  ]
 }
 resource "aws_sns_topic" "incident_operations" {
   name = "security-incident-operations-alerts"
